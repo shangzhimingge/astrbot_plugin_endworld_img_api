@@ -2,7 +2,6 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -25,6 +24,14 @@ class FileInputParser(HTMLParser):
 
 
 class PageStaticTests(unittest.TestCase):
+    def test_settings_page_has_human_readable_dashboard_title(self):
+        metadata = (ROOT / "metadata.yaml").read_text(encoding="utf-8")
+
+        self.assertRegex(
+            metadata,
+            r"(?m)^pages:\r?\n  - name: settings\r?\n    title: 随机图片\r?$",
+        )
+
     def test_hidden_file_input_has_keyboard_focus_indicator(self):
         parser = FileInputParser()
         parser.feed((ROOT / "pages/settings/index.html").read_text(encoding="utf-8"))
