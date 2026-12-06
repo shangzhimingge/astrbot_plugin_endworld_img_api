@@ -410,7 +410,7 @@ class HandlerTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(json.loads(exported["path"].read_text(encoding="utf-8")), dict(self.config))
         self.plugin.cooldowns["u"] = 1.0
         status = await self.plugin.page_status()
-        self.assertEqual(status["data"]["version"], "6.6.1")
+        self.assertEqual(status["data"]["version"], "6.6.2")
         self.assertEqual(status["data"]["source_count"], len(self.config["sources"]))
         self.assertEqual(status["data"]["cooldown_count"], 1)
 

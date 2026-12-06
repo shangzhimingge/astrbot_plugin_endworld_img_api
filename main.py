@@ -30,7 +30,7 @@ from .webui_config import ConfigValidationError, load_schema, summarize_changes,
 
 
 PLUGIN_NAME = "astrbot_plugin_endworld_img_api"
-PLUGIN_VERSION = "6.6.1"
+PLUGIN_VERSION = "6.6.2"
 IMPORT_LIMIT_BYTES = 256 * 1024
 
 
